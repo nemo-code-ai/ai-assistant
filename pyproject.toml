@@ -7,7 +7,9 @@ authors = [
     { name = "nemo-code-ai", email = "themichaelugwumbanwoye@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.3",
+]
 
 [project.scripts]
 ai-assistant = "ai_assistant:main"

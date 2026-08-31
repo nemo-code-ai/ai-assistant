@@ -1,3 +1,5 @@
+from python-dotenv import API_KEY
+
 print("AI Assistant")
 
 while True:
