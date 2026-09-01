@@ -8,6 +8,8 @@ client = genai.Client()
 print("AI Assistant")
 print("Type 'exit' to quit.\n")
 
+conversation_history = []
+
 while True:
     user_input = input("You: ")
 
@@ -15,8 +17,12 @@ while True:
         print("Goodbye")
         break
 
+    conversation_history.append({"role": "user", "parts": [{"text": user_input}]})
+
     response = client.models.generate_content(
-        model="gemini-3.6-flash", contents=user_input
+        model="gemini-3.6-flash", contents=conversation_history
     )
 
-    print(response.text)
+    print(f"\nAI: {response.text}\n")
+
+    conversation_history.append({"role": "model", "parts": [{"text": response.text}]})
