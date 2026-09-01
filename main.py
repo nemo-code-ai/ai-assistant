@@ -1,11 +1,11 @@
+import os
 from dotenv import load_dotenv
-from google import genai
+from groq import Groq
 
 load_dotenv()
+client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
-client = genai.Client()
-
-print("AI Assistant")
+print("Stel v1.0")
 print("Type 'exit' to quit.\n")
 
 conversation_history = []
@@ -14,15 +14,17 @@ while True:
     user_input = input("You: ")
 
     if user_input.lower() == "exit":
-        print("Goodbye")
+        print("Goodbye!")
         break
 
-    conversation_history.append({"role": "user", "parts": [{"text": user_input}]})
+    conversation_history.append({"role": "user", "content": user_input})
 
-    response = client.models.generate_content(
-        model="gemini-3.6-flash", contents=conversation_history
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b", messages=conversation_history
     )
 
-    print(f"\nAI: {response.text}\n")
+    ai_reply = response.choices[0].message.content
 
-    conversation_history.append({"role": "model", "parts": [{"text": response.text}]})
+    print(f"\nStel v1.0: {ai_reply}\n")
+
+    conversation_history.append({"role": "assistant", "content": ai_reply})
